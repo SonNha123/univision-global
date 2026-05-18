@@ -1,0 +1,324 @@
+/* ── 1. Scroll-triggered fade-in + slide-up ── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* ── 2. CTA shine sweep (every 3 seconds) ── */
+.cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 100%);
+  animation: cta-shine-sweep 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes cta-shine-sweep {
+  0% {
+    left: -75%;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    left: 125%;
+    opacity: 1;
+  }
+
+  51% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+    left: 125%;
+  }
+}
+
+/* CTA hover enhancement */
+.cta-shine {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-shine:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px rgba(212, 168, 67, 0.4),
+    0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ── 3. Card hover lift ── */
+.card-hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(212, 168, 67, 0.12);
+}
+
+/* ── 4. Parallax images ── */
+.parallax-img {
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+/* ── 5. Icon circle animations ── */
+.icon-circle-anim {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+  animation: icon-pulse 2.8s ease-in-out infinite;
+}
+
+.icon-circle-anim:hover {
+  transform: scale(1.15) rotate(8deg);
+  border-color: rgba(212, 168, 67, 0.7) !important;
+  background-color: rgba(212, 168, 67, 0.12) !important;
+  box-shadow: 0 0 16px rgba(212, 168, 67, 0.35),
+    0 0 32px rgba(212, 168, 67, 0.15);
+}
+
+/* Subtle glow pulse */
+@keyframes icon-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 168, 67, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 12px 2px rgba(212, 168, 67, 0.15);
+  }
+}
+
+/* Staggered delays for sequential feel */
+.icon-circle-anim:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.icon-circle-anim:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.icon-circle-anim:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.icon-circle-anim:nth-child(4) {
+  animation-delay: 1.2s;
+}
+
+/* Icon SVG bounce on parent hover */
+.icon-circle-anim:hover svg {
+  animation: icon-bounce 0.45s ease;
+}
+
+@keyframes icon-bounce {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.25);
+  }
+
+  70% {
+    transform: scale(0.92);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ── 7. Background Enhancements (Lung linh, lấp lánh) ── */
+@keyframes orb-breathe {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.8));
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Data stream traveling along a path */
+@keyframes data-stream {
+  0% {
+    stroke-dashoffset: 1500;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(212, 168, 67, 1));
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Vertical laser beam shooting up */
+@keyframes beam-up {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+/* Blinking node in network */
+@keyframes node-blink {
+
+  0%,
+  100% {
+    opacity: 0.2;
+    fill: rgba(255, 255, 255, 0.2);
+  }
+
+  50% {
+    opacity: 1;
+    fill: #d4a843;
+    filter: drop-shadow(0 0 8px rgba(212, 168, 67, 1));
+  }
+}
+
+.anim-orb-breathe {
+  animation: orb-breathe 8s ease-in-out infinite;
+}
+
+
+
+.anim-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.anim-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.anim-data-stream {
+  stroke-dasharray: 100 1400;
+  animation: data-stream 6s linear infinite;
+}
+
+.anim-beam-up {
+  animation: beam-up 4s ease-in-out infinite;
+}
+
+.anim-node-blink {
+  animation: node-blink 3s ease-in-out infinite;
+}
+
+/* ── 6. Respect prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .cta-shine::after {
+    animation: none !important;
+  }
+
+  .cta-shine:hover {
+    transform: none !important;
+  }
+
+  .card-hover-lift:hover {
+    transform: none !important;
+  }
+
+  .parallax-img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .icon-circle-anim {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .icon-circle-anim:hover {
+    transform: none !important;
+  }
+
+  .icon-circle-anim:hover svg {
+    animation: none !important;
+  }
+}
