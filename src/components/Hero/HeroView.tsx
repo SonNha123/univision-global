@@ -233,67 +233,104 @@ export function HeroView({ model }: { model: HeroModel }) {
               </motion.p>
             </div>
 
-            {/* ── Quote box ── */}
-            <motion.div
-              variants={fadeUp}
-              custom={0.45}
-              className="relative mt-5 pl-6 pb-4 rounded-xl"
-              style={{
-                backdropFilter: 'blur(5px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                padding: '8px 8px 16px 24px',
-              }}
-            >
-              <div
-                className="absolute left-0 top-4 bottom-0 pointer-events-none"
-                style={{
-                  width: '100%',
-                  borderLeft: `1.5px solid rgba(212,168,67,0.5)`,
-                  borderBottom: `1.5px solid rgba(212,168,67,0.5)`,
-                  borderBottomLeftRadius: '12px',
-                }}
-              />
-              <div
-                className="absolute top-4 left-0 pointer-events-none"
-                style={{ width: '24px', height: '0', borderTop: `1.5px solid rgba(212,168,67,0.5)` }}
-              />
-              <span
-                className="absolute select-none pointer-events-none font-serif"
-                style={{
-                  top: '-6px', left: '28px', fontSize: '42px', lineHeight: 1,
-                  background: `linear-gradient(180deg, ${GOLD_LIGHT} 0%, ${GOLD} 100%)`,
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                }}
-              >
-                &#x201C;
-              </span>
-              <span
-                className="absolute select-none pointer-events-none font-serif"
-                style={{
-                  bottom: '4px', right: '1px', fontSize: '42px', lineHeight: 1,
-                  background: `linear-gradient(180deg, ${GOLD_LIGHT} 0%, ${GOLD} 100%)`,
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                }}
-              >
-                &#x201D;
-              </span>
-              <div className="relative z-[1] pt-6 pr-8 pb-2">
-                <p
-                  className="text-[13px] sm:text-[16px] lg:text-[19px] font-montserrat font-medium italic"
-                  style={{ color: 'rgba(220,220,230,0.9)', lineHeight: '1.8' }}
-                >
-                  &ldquo;{model.quote}{' '}
-                  <span
-                    className="font-semibold not-italic"
-                    style={{ color: GOLD_LIGHT, textShadow: `0 0 8px rgba(245,208,111,0.25)` }}
+            {/* ── Quote box or Video ── */}
+            {(() => {
+              const isYoutubeUrl = (text: string) => /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.?be)\/.+$/.test(text);
+              const extractYouTubeId = (url: string) => {
+                const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+                const match = url.match(regExp);
+                return (match && match[2].length === 11) ? match[2] : null;
+              };
+
+              if (isYoutubeUrl(model.quote)) {
+                const videoId = extractYouTubeId(model.quote);
+                return (
+                  <motion.div
+                    variants={fadeUp}
+                    custom={0.45}
+                    className="relative mt-5 w-full rounded-xl overflow-hidden shadow-2xl mx-auto lg:mx-0 max-w-xl z-10"
+                    style={{
+                      border: `1px solid rgba(212,168,67,0.35)`,
+                      boxShadow: '0 4px 24px rgba(0,0,0,0.5), 0 0 20px rgba(212,168,67,0.15)',
+                    }}
                   >
-                    &ldquo; {model.quoteHighlight} &rdquo;
+                    <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
+                      <iframe 
+                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                        src={`https://www.youtube.com/embed/${videoId}?rel=0`}
+                        title="YouTube video player" 
+                        frameBorder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowFullScreen
+                      />
+                    </div>
+                  </motion.div>
+                );
+              }
+
+              return (
+                <motion.div
+                  variants={fadeUp}
+                  custom={0.45}
+                  className="relative mt-5 pl-6 pb-4 rounded-xl max-w-xl lg:max-w-none mx-auto lg:mx-0"
+                  style={{
+                    backdropFilter: 'blur(5px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    padding: '8px 8px 16px 24px',
+                  }}
+                >
+                  <div
+                    className="absolute left-0 top-4 bottom-0 pointer-events-none"
+                    style={{
+                      width: '100%',
+                      borderLeft: `1.5px solid rgba(212,168,67,0.5)`,
+                      borderBottom: `1.5px solid rgba(212,168,67,0.5)`,
+                      borderBottomLeftRadius: '12px',
+                    }}
+                  />
+                  <div
+                    className="absolute top-4 left-0 pointer-events-none"
+                    style={{ width: '24px', height: '0', borderTop: `1.5px solid rgba(212,168,67,0.5)` }}
+                  />
+                  <span
+                    className="absolute select-none pointer-events-none font-serif"
+                    style={{
+                      top: '-6px', left: '28px', fontSize: '42px', lineHeight: 1,
+                      background: `linear-gradient(180deg, ${GOLD_LIGHT} 0%, ${GOLD} 100%)`,
+                      WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+                    }}
+                  >
+                    &#x201C;
                   </span>
-                  , tôi đã thay đổi tư duy, có thêm thu nhập, và quan trọng hơn – tôi
-                  đang xây dựng một cộng đồng tuyệt vời mỗi ngày.&rdquo;
-                </p>
-              </div>
-            </motion.div>
+                  <span
+                    className="absolute select-none pointer-events-none font-serif"
+                    style={{
+                      bottom: '4px', right: '1px', fontSize: '42px', lineHeight: 1,
+                      background: `linear-gradient(180deg, ${GOLD_LIGHT} 0%, ${GOLD} 100%)`,
+                      WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+                    }}
+                  >
+                    &#x201D;
+                  </span>
+                  <div className="relative z-[1] pt-6 pr-8 pb-2 text-left">
+                    <p
+                      className="text-[13px] sm:text-[16px] lg:text-[19px] font-montserrat font-medium italic"
+                      style={{ color: 'rgba(220,220,230,0.9)', lineHeight: '1.8' }}
+                    >
+                      &ldquo;{model.quote}{' '}
+                      <span
+                        className="font-semibold not-italic"
+                        style={{ color: GOLD_LIGHT, textShadow: `0 0 8px rgba(245,208,111,0.25)` }}
+                      >
+                        &ldquo; {model.quoteHighlight} &rdquo;
+                      </span>
+                      , tôi đã thay đổi tư duy, có thêm thu nhập, và quan trọng hơn – tôi
+                      đang xây dựng một cộng đồng tuyệt vời mỗi ngày.&rdquo;
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })()}
 
             {/* Features */}
             <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-2.5 xl:gap-4 w-full max-w-xl lg:max-w-none mx-auto lg:mx-0">
